@@ -35,6 +35,16 @@ class House {
   private seg(mat: THREE.Material, axis: "x" | "z", c0: number, c1: number, a: number, b: number, v0: number, v1: number) {
     if (axis === "x") this.box(mat, c0, c1, v0, v1, a, b); else this.box(mat, a, b, v0, v1, c0, c1);
   }
+  /** exterior wall as ONE extruded shape with holes (holes must sit strictly inside the rectangle) */
+  shell(mat: THREE.Material, axis: "x" | "z", c0: number, c1: number, u0: number, u1: number, v0: number, v1: number, holes: Hole[] = []) {
+    const sh = new THREE.Shape([new THREE.Vector2(u0, v0), new THREE.Vector2(u1, v0), new THREE.Vector2(u1, v1), new THREE.Vector2(u0, v1)]);
+    for (const h of holes) sh.holes.push(new THREE.Path([new THREE.Vector2(h[0], h[2]), new THREE.Vector2(h[0], h[3]), new THREE.Vector2(h[1], h[3]), new THREE.Vector2(h[1], h[2])]));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: c1 - c0, bevelEnabled: false, curveSegments: 1 });
+    if (axis === "z") g.translate(this.cx, 0, c0);
+    else g.rotateY(-Math.PI / 2).translate(this.cx + c1, 0, 0);
+    const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0, 0);
+    this.b.add(g, mat);
+  }
   gable(mat: THREE.Material, xw: number, t: number) {
     const sh = new THREE.Shape([new THREE.Vector2(-5.4, ATTIC), new THREE.Vector2(5.4, ATTIC), new THREE.Vector2(0, 10)]);
     const g = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false }).rotateY(-Math.PI / 2);
@@ -49,13 +59,13 @@ const FRONT_WIN: Hole[] = [[-0.6, 0.6, G0, 2.35], [-3.4, -1.8, 1.1, 2.4], [1.8, 
 /** a neighbour: closed shell with lit-looking dark windows */
 const neighbour = (b: Batch, cx: number, wallC: string, roofC: string, k: number) => {
   const H = new House(b, cx), W = lam("nW" + k, () => ({ color: wallC })), R = lam("nR" + k, () => ({ color: roofC })), D = lam("nD", () => ({ color: "#1a1a2a" }));
-  H.wall(W, "z", 4.75, 5, -4.5, 4.5, 0, ATTIC, FRONT_WIN); H.wall(W, "z", -5, -4.75, -4.5, 4.5, 0, ATTIC);
-  H.wall(W, "x", -4.5, -4.25, -5, 5, 0, ATTIC, [[-1, 1, 1.1, 2.4], [-1, 1, 4.1, 5.6]]); H.wall(W, "x", 4.25, 4.5, -5, 5, 0, ATTIC, [[-1, 1, 1.1, 2.4], [-1, 1, 4.1, 5.6]]);
-  H.box(D, -4.25, 4.25, 0, ATTIC, -4.7, 4.7); // dark interior block behind the glass
-  H.box(lam("slab", () => ({ color: "#d8d0c4" })), -4.5, 4.5, ATTIC - 0.2, ATTIC, -5, 5);
+  H.shell(W, "z", 4.75, 5, -4.5, 4.5, -0.1, ATTIC + 0.06, FRONT_WIN); H.shell(W, "z", -5, -4.75, -4.5, 4.5, -0.1, ATTIC + 0.06);
+  H.shell(W, "x", -4.5, -4.25, -4.75, 4.75, -0.1, ATTIC + 0.06, [[-1, 1, 1.1, 2.4], [-1, 1, 4.1, 5.6]]); H.shell(W, "x", 4.25, 4.5, -4.75, 4.75, -0.1, ATTIC + 0.06, [[-1, 1, 1.1, 2.4], [-1, 1, 4.1, 5.6]]);
+  H.box(D, -4.0, 4.0, 0.05, ATTIC - 0.3, -4.4, 4.4); // dark interior block behind the glass
+  H.box(lam("slab", () => ({ color: "#d8d0c4" })), -4.4, 4.4, ATTIC - 0.2, ATTIC, -4.9, 4.9);
   H.roof(R); H.gable(W, 4.5, 0.25); H.gable(W, -4.25, 0.25);
   H.box(lam("nDoor" + k, () => ({ color: ["#7a3a3a", "#2b7a4b", "#3f6fb5", "#8a6a3a"][k % 4] })), -0.58, 0.58, G0, 2.35, 4.9, 4.98);
-  H.box(lam("step", () => ({ color: "#c9bfae" })), -1.0, 1.0, 0, 0.2, 5, 5.8);
+  H.box(lam("step", () => ({ color: "#c9bfae" })), -1.0, 1.0, -0.05, 0.2, 5.02, 5.8);
 };
 
 // ---------------- painted bits ----------------
@@ -204,7 +214,7 @@ export class World {
         void main(){ vec3 d = normalize(vP); float el = asin(clamp(d.y, -1.0, 1.0));
           vec3 c = mix(c0, c1, smoothstep(0.0, e.x, el)); c = mix(c, c2, smoothstep(e.x, e.y, el));
           c = mix(c, c3, smoothstep(e.y, e.z, el)); c = mix(c, c4, smoothstep(e.z, e.w, el));
-          vec3 q = floor(d * 260.0); float s = h(q); float st = step(0.9965, s) * smoothstep(0.03, 0.2, el) * uStars;
+          vec3 q = floor(d * 120.0); float s = h(q); vec3 cc = normalize((q + 0.5) / 120.0); float st = step(0.985, s) * smoothstep(0.0028, 0.0008, length(d - cc)) * smoothstep(0.03, 0.2, el) * uStars;
           c += vec3(0.9, 0.95, 1.0) * st * (0.4 + 0.6 * h(q + 3.1)); gl_FragColor = vec4(c, 1.0); }`,
       side: THREE.BackSide, depthWrite: false, fog: false,
     });
@@ -223,12 +233,12 @@ export class World {
     // ---- street, ground with the lot hole, the pit ----
     const b = new Batch(), grass = lam("grassG", () => ({ map: rep(grassHD(), 300, 300) }));
     const gs = new THREE.Shape([new THREE.Vector2(-450, -450), new THREE.Vector2(450, -450), new THREE.Vector2(450, 450), new THREE.Vector2(-450, 450)]);
-    gs.holes.push(new THREE.Path().absarc(0, 0, 8.5, 0, Math.PI * 2, true));
+    gs.holes.push(new THREE.Path().absarc(0, 0, 8.45, 0, Math.PI * 2, true));
     const gg = new THREE.ShapeGeometry(gs, 64).rotateX(-Math.PI / 2);
     { const p = gg.attributes.position, uv = gg.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 450) / 900, (p.getZ(i) + 450) / 900); }
     b.add(gg, grass);
     b.add(boxGeo(V(-400, -0.01, 12), V(400, 0.02, 20), 0, false), lam("asphalt", () => ({ color: "#3a3d47" })));
-    b.add(boxGeo(V(-400, 0, 10), V(400, 0.12, 12), 0, false), lam("pavement", () => ({ color: "#b8b2a6" })));
+    b.add(boxGeo(V(-400, -0.03, 10), V(400, 0.12, 12), 0, false), lam("pavement", () => ({ color: "#b8b2a6" })));
     for (let x = -80; x < 80; x += 6) b.add(boxGeo(V(x, 0.021, 15.9), V(x + 3, 0.03, 16.1)), lam("lane", () => ({ color: "#f2ead6" })));
     const pit = new THREE.Mesh(new THREE.CylinderGeometry(8.55, 7.6, 26, 48, 6, true).translate(0, -13, 0), twoTone(new THREE.MeshLambertMaterial({ color: "#5c412c", side: THREE.BackSide })));
     pit.receiveShadow = true; R.add(pit);
@@ -255,19 +265,19 @@ export class World {
     const W = lam("wallA", () => ({ color: "#9fb6d0" })), T = lam("trimA", () => ({ color: "#f4f1ea" })), IN = lam("inA", () => ({ color: "#e8d8b8" })), IN2 = lam("inA2", () => ({ color: "#b8d0e8" })), IN3 = lam("inA3", () => ({ color: "#f0c8d8" }));
     const SL = lam("slab", () => ({ color: "#d8d0c4" })), FLR = lam("floorA", () => ({ color: "#b08860" })), t = 0.25;
     // lot: grass disc under the house, flush with the ground
-    a.add(new THREE.CylinderGeometry(8.5, 8.3, 1.2, 64).translate(0, -0.6, 0), grass);
+    a.add(new THREE.CylinderGeometry(8.6, 8.3, 1.2, 96).translate(0, -0.62, 0), grass);
     a.add(boxGeo(V(-0.6, 0.005, 5.8), V(0.6, 0.04, 8.4), 0, false), lam("path", () => ({ color: "#c9bfae" })));
     // exterior walls
-    H.wall(W, "z", 5 - t, 5, -4.5, 4.5, 0, ATTIC, FRONT_WIN);
-    H.wall(W, "z", -5, -5 + t, -4.5, 4.5, 0, ATTIC);
-    H.wall(W, "x", -4.5, -4.5 + t, -5, 5, 0, ATTIC, [[-3.2, -1.8, 4.1, 5.6]]);
-    H.wall(W, "x", 4.5 - t, 4.5, -5, 5, 0, ATTIC, [[1.4, 3.0, 1.1, 2.4], [1.4, 3.0, 4.1, 5.6]]);
+    H.shell(W, "z", 5 - t, 5, -4.5, 4.5, -0.1, ATTIC + 0.06, FRONT_WIN);
+    H.shell(W, "z", -5, -5 + t, -4.5, 4.5, -0.1, ATTIC + 0.06);
+    H.shell(W, "x", -4.5, -4.5 + t, -4.75, 4.75, -0.1, ATTIC + 0.06, [[-3.2, -1.8, 4.1, 5.6]]);
+    H.shell(W, "x", 4.5 - t, 4.5, -4.75, 4.75, -0.1, ATTIC + 0.06, [[1.4, 3.0, 1.1, 2.4], [1.4, 3.0, 4.1, 5.6]]);
     // inner face colours: living room (warm), upstairs rooms
-    H.box(FLR, -4.5, 4.5, 0, G0, -5, 5);
+    H.box(FLR, -4.4, 4.4, 0.01, G0, -4.9, 4.9);
     // first floor slab with the stair hole (x -1.6..-0.1, z -4.4..-0.9)
-    H.box(SL, -4.5, 4.5, FL1 - 0.2, FL1, -0.9, 5); H.box(SL, -4.5, -1.6, FL1 - 0.2, FL1, -5, -0.9); H.box(SL, -0.1, 4.5, FL1 - 0.2, FL1, -5, -0.9);
-    H.box(SL, -1.6, -0.1, FL1 - 0.2, FL1, -5, -4.4);
-    H.box(SL, -4.5, 4.5, CEIL, ATTIC, -5, 5);
+    H.box(SL, -4.4, 4.4, FL1 - 0.2, FL1, -0.9, 4.9); H.box(SL, -4.4, -1.6, FL1 - 0.2, FL1, -4.9, -0.9); H.box(SL, -0.1, 4.4, FL1 - 0.2, FL1, -4.9, -0.9);
+    H.box(SL, -1.6, -0.1, FL1 - 0.2, FL1, -4.9, -4.4);
+    H.box(SL, -4.4, 4.4, CEIL, ATTIC, -4.9, 4.9);
     // ground floor partitions: z = 0 (openings: hall x -3..-0.1, kitchen door x 1..2.2), x = 0 (back half)
     H.wall(IN, "z", -0.06, 0.06, -4.25, 4.25, G0, FL1 - 0.2, [[-3.0, -0.1, G0, 2.4], [1.0, 2.2, G0, 2.3]]);
     H.wall(IN, "x", -0.06, 0.06, -4.75, 0, G0, FL1 - 0.2);
@@ -284,10 +294,10 @@ export class World {
     H.box(lam("rail", () => ({ color: "#6b4a32" })), -1.7, -1.62, G0 + 0.9, G0 + 1.0, -4.4, -0.6);
     // roof, gables, door light housing, step
     H.roof(lam("roofA", () => ({ color: "#8a4a3a" }))); H.gable(W, 4.5, t); H.gable(W, -4.25, t);
-    H.box(SL, -1.0, 1.0, 0, G0, 5, 5.8);
+    H.box(SL, -1.0, 1.0, -0.05, G0, 5.02, 5.8);
     // window trims
     for (const [x0, x1, y0, y1] of [[-3.4, -1.8, 1.1, 2.4], [1.8, 3.4, 1.1, 2.4], [-3.4, -1.8, 4.1, 5.6], [1.8, 3.4, 4.1, 5.6]]) {
-      H.box(T, x0 - 0.1, x1 + 0.1, y0 - 0.12, y0, 5, 5.1); H.box(T, x0 - 0.1, x1 + 0.1, y1, y1 + 0.1, 5, 5.1);
+      H.box(T, x0 - 0.1, x1 + 0.1, y0 - 0.12, y0 + 0.03, 4.97, 5.1); H.box(T, x0 - 0.1, x1 + 0.1, y1 - 0.03, y1 + 0.1, 4.97, 5.1);
     }
     // ---- living room: sofa, TV, rug, the photos wall (x = -4.25) ----
     H.box(lam("sofa", () => ({ color: "#3f6fb5" })), 1.4, 3.9, G0, G0 + 0.45, 1.2, 2.1); H.box(lam("sofa", () => ({ color: "#3f6fb5" })), 1.4, 3.9, G0, G0 + 0.95, 1.9, 2.25);
