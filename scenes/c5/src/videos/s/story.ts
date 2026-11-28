@@ -104,7 +104,6 @@ export const camAt = (id: number, f: number): Cam => {
     if (n >= 0 && n < 8 && kf >= s.a && kf < s.b) { const m = a * (1 - n / 8) * (n % 2 ? -1 : 1); c = { ...c, pos: [c.pos[0] + m * 0.6, c.pos[1] + m, c.pos[2]], roll: c.roll + m * 0.08 }; }
   }
   // the house shaking from the green light on (inside shots): a constant low tremor that grows
-  if (s.inside && t > 17.5 && t < 46.4) { const k = 0.004 + 0.012 * clamp01((t - 17.5) / 25); c = { ...c, pos: [c.pos[0] + k * Math.sin(t * 53), c.pos[1] + k * Math.sin(t * 61 + 1), c.pos[2]] }; }
   return c;
 };
 export const dofAt = (f: number) => ({ cInf: shotAt(f).cInf, focus: undefined as undefined | ((f: number) => V3) });
