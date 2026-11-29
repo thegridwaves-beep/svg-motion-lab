@@ -737,7 +737,7 @@ export class World {
       this.put(out, cam, JAKE, "jake", 1, S(0.25, zz, 0.04), t, id === 17 ? "grin" : t > 69.9 ? "smile" : "neutral", id === 17 && t < 75.5 ? { wave: q(0.75 + 0.2 * Math.sin(t * 9), 16), look: 0.6 } : { look: 0.6 }, SJ);
       this.put(out, cam, DAD, "dad", 4, S(0.95, zz + 0.1, 0.04), t, id === 17 ? "smile" : "neutral", { look: 0.6 });
     }
-    if (id === 16 || id === 17 || (id === 15 && t > 71.0)) {
+    if (id === 16 || id === 17) {
       // me, in the bus window
       const bx = busX(t) + NARR_SEAT;
       this.put(out, cam, NARR, "me", 3, sit(bx, BUS_Z + 0.55, 1.5), t, "nervous", { look: id === 16 ? -0.4 : 0 }, SN, false);

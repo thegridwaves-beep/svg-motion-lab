@@ -20,7 +20,7 @@ export const BUS_Z = 15.2;
 /** the "spy camera footage" overlay (REC + timestamp) */
 export const recAt = (t: number) => t >= 53.08 && t < 58.92;
 /** the bus: x of its centre along the street; pulls up to x = 6, waits, drives off */
-export const busX = (t: number) => t < 68.4 ? -60 : t < 70.8 ? 6 - 66 * (1 - (t - 68.4) / 2.4) ** 2 : t < 74.3 ? 6 : 6 + 6 * (t - 74.3) ** 2;
+export const busX = (t: number) => t < 68.4 ? -60 : t < 70.8 ? 1.5 - 61.5 * (1 - (t - 68.4) / 2.4) ** 2 : t < 74.3 ? 1.5 : 1.5 + 6 * (t - 74.3) ** 2;
 
 export type Light = LName;
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -89,11 +89,11 @@ export const SHOTS: ShotDef[] = [
   // 14 Jake's face drops
   { id: 14, a: F(64.02), b: F(68.42), light: "day", cInf: 8, inside: true, cam: (t) => mv(C([1.6, 1.2, 3.95], [1.5, 1.1, 2.7], 42), C([1.58, 1.15, 3.8], [1.45, 1.1, 2.6], 32), seg(t, 64.02, 68.42)) },
   // 15 the bus pulls up; Jake on the porch with Mum and Dad
-  { id: 15, a: F(68.42), b: F(72.28), light: "day", cInf: 0, sunAz: 140, cam: (t) => mv(C([-3.0, 4.8, 25], [0.8, 1.6, 8.0], 46), C([-2.6, 4.4, 24], [0.9, 1.6, 8.0], 44), seg(t, 68.42, 72.28)) },
+  { id: 15, a: F(68.42), b: F(72.28), light: "day", cInf: 0, sunAz: 140, cam: (t) => mv(C([-1.5, 6.5, 26], [0.5, 1.4, 8.0], 46), C([-1.2, 6.2, 25.2], [0.5, 1.4, 8.0], 44), seg(t, 68.42, 72.28)) },
   // 16 "I was." me in the bus window
-  { id: 16, a: F(72.28), b: F(73.91), light: "day", cInf: 8, sunAz: 140, cam: (t) => mv(C([3.7, 2.2, 19.8], [3.7, 2.15, BUS_Z + 1.2], 40), C([3.7, 2.2, 19.0], [3.7, 2.15, BUS_Z + 1.2], 32), seg(t, 72.28, 73.91)) },
+  { id: 16, a: F(72.28), b: F(73.91), light: "day", cInf: 8, sunAz: 140, cam: (t) => mv(C([-0.8, 2.2, 19.8], [-0.8, 2.15, BUS_Z + 1.2], 40), C([-0.8, 2.2, 19.0], [-0.8, 2.15, BUS_Z + 1.2], 32), seg(t, 72.28, 73.91)) },
   // 17 the bus drives away; they go back inside
-  { id: 17, a: F(73.91), b: TOTAL, light: "day", cInf: 0, sunAz: 140, cam: (t) => mv(C([-2.0, 2.6, 22], [1.5, 1.4, 7.5], 46), C([-3.0, 3.6, 24.2], [1.0, 1.6, 7.5], 46), seg(t, 73.91, 77.93)) },
+  { id: 17, a: F(73.91), b: TOTAL, light: "day", cInf: 0, sunAz: 140, cam: (t) => mv(C([-1.5, 6.2, 25.2], [0.5, 1.4, 7.5], 44), C([-2.2, 6.8, 26.2], [0.3, 1.6, 7.5], 46), seg(t, 73.91, 77.93)) },
 ];
 export const lightOf = (s: ShotDef, _t: number): Light => s.light;
 export const XFADE: Record<number, number> = { 10: 12, 12: 12, 13: 10 };
