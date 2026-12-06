@@ -497,7 +497,7 @@ export class World {
     this.office.door.rotation.y = k === "door" ? 1.25 * smooth((t - 13.45) / 0.42) : 0;
     this.room.lever.visible = this.room.ped.visible = k === "lever";
     this.room.lever.rotation.z = 0.55 - 1.35 * smooth((t - 48.72) / 0.16);
-    for (const w of this.wakes) (w.material as THREE.MeshBasicMaterial).opacity = top ? 0.5 : 0.95;
+    for (const w of this.wakes) (w.material as THREE.MeshBasicMaterial).opacity = top ? 0.5 : k === "stern" ? 0.3 : 0.95;
     this.room.lamps.forEach((l, i) => l.scale.setScalar(1.6 + 0.08 * Math.sin(t * 2 + i)));
   }
 

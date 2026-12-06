@@ -110,7 +110,7 @@ const DEFS: Def[] = [
   { k: "sweep", s: 25.0, e: 25.75, light: "day", cInf: 0, sunAz: 130, cam: (t) => mv(C([36, 9.5, -13], [2, 4.5, 8.5], 46), C([34.5, 9.8, -12.4], [2, 4.6, 8.5], 46), lin(t, 25.0, 25.75)) },
   { k: "circus", s: 25.75, e: 27.0, light: "day", cInf: 0, sunAz: 130, cam: (t) => mv(C([24, 3.3, -6.8], [12, 4.3, 3.5], 46), C([23.6, 3.35, -6.4], [11.6, 4.5, 3.5], 45), lin(t, 25.75, 27.0)) },
   // ---- "and the admiral makes sure his own ship stays perfectly grey." ----
-  { k: "admgrey", s: 27.0, e: 30.9, light: "day", cInf: 8, sunAz: 120, cam: (t) => mv(C([GREY_M[0] - 2.6, 2.55, -5.0], [GREY_M[0] + 2.5, 4.2, 4.0], 44), C([GREY_M[0] - 2.3, 2.6, -4.4], [GREY_M[0] + 2.8, 4.6, 4.0], 42), seg(t, 27.0, 30.9)) },
+  { k: "admgrey", s: 27.0, e: 30.9, light: "day", cInf: 0, sunAz: 120, cam: (t) => mv(C([GREY_M[0] - 2.6, 2.55, -5.0], [GREY_M[0] + 2.5, 4.2, 4.0], 44), C([GREY_M[0] - 2.3, 2.6, -4.4], [GREY_M[0] + 2.8, 4.6, 4.0], 42), seg(t, 27.0, 30.9)) },
   // ---- "Then one morning, the two ships are crossing the sea together, when a periscope rises out of the water." ----
   { k: "together", s: 30.9, e: 34.25, light: "day", cInf: 0, sunAz: 150, cam: (t) => { const x = zebraX(t), k = seg(t, 30.9, 34.25);
       return C([x + lerp(36, 30, k), lerp(23, 20, k), Z0 - 44], [x - 6, 0, Z0 + 12], 44); } },
