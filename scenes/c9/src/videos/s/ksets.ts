@@ -231,7 +231,7 @@ export const buildOutside = (root: THREE.Object3D) => {
   b.add(new THREE.ConeGeometry(5.3, 9, 4).rotateY(Math.PI / 4).translate(HX - 18.5, 31.1, HZ - 2.5), roof);
   b.add(new THREE.CylinderGeometry(1.7, 1.7, 0.2, 24).rotateX(Math.PI / 2).translate(HX - 18.5, 21, HZ + 1.1), M("clockFace", "#f4f1ea"));
   b.add(boxGeo(V(HX - 1.6, 0, HZ + 2), V(HX + 1.6, 3.4, HZ + 2.1)), M("hallDoor", "#4a3020"));
-  plaque(root, "rathausSign", "RATHAUS KÖPENICK", V(HX, 4.1, HZ + 2.12), 4.0, 0.6, "#f4ecd8", "#3a2a1e", 0, 56);
+  plaque(root, "rathausSign", "RATHAUS KÖPENICK", V(HX, 4.1, HZ + 2.12), 4.0, 0.6, "#f4ecd8", "#3a2a1e", 0, 42);
   b.add(boxGeo(V(HX - 3, 0, HZ + 2), V(HX + 3, 0.3, HZ + 3.2)), M("steps", "#b8ab98"));
   for (const x of [-14, 14]) {   // lamp posts
     b.add(new THREE.CylinderGeometry(0.08, 0.1, 4, 8).translate(HX + x, 2, HZ + 4), M("ironL", "#2a2c30"));
