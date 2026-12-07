@@ -339,7 +339,7 @@ export class World {
       column(lead, 4, 1.05, 0.4);
     }
     if (k === "march") {
-      const lead = walkAt([[16.95, HALL[0] - 7.4, HALL[1] + 7.6, "march"], [19.25, HALL[0] - 1.6, HALL[1] + 6.6, "march"]], t);
+      const lead = walkAt([[16.95, HALL[0] - 2.4, HALL[1] + 7.0, "march"], [19.25, HALL[0] + 1.8, HALL[1] + 7.0, "march"]], t);
       this.put(out, cam, VOIGT_U, "voigtU", 1, lead, t, "stern");
       column(lead, 4, 1.1, 0.45);
     }
@@ -373,7 +373,7 @@ export class World {
     if (k === "kaiser") {
       const lol = t > Q.hilarious - 0.2;
       this.put(out, cam, KAISER, "kaiser", 7, P(Pl(0.1, 0, -1.85)), t, lol ? "laugh" : "neutral", { prop: "paper", headTilt: q(lol ? 0.08 * Math.sin(t * 15) : 0, 12) });
-      if (t > Q.pardons - 0.05) { const u = q(clamp01((t - Q.pardons + 0.05) / 0.5), 20); this.fxAt(out, `stamp${u}`, (p) => stampDraw(p, u), PALACE[0] + 0.1, 1.08, PALACE[1] - 0.45, 0.9, 0.39, false, 600, 260); }
+      if (t > Q.pardons - 0.05) { const u = q(clamp01((t - Q.pardons + 0.05) / 0.5), 20); this.fxAt(out, `stamp${u}`, (p) => stampDraw(p, u), PALACE[0] + 0.1, 1.5, PALACE[1] - 0.45, 0.9, 0.39, false, 600, 260); }
     }
     if (k === "famous") {
       this.put(out, cam, VOIGT_S, "voigtS", 1, walkAt([[33.3, STREET[0] + 0.2, STREET[1] + 6.0, "walk"], [35.75, STREET[0] + 3.5, STREET[1] + 6.05, "walk"]], t), t, "grin");
@@ -386,8 +386,8 @@ export class World {
     if (k === "wax") {
       const wink = t > 37.85 && t < 38.12, alive = t > 38.05;
       this.put(out, cam, VOIGT_U, "waxV", 1, P(mu(0, 0.56, -2.1)), t, alive ? "grin" : "stern", { blink: wink ? 1 : 0, look: alive ? 0.25 : 0 }, 1, false);
-      this.put(out, cam, TOWN[1], "t1", 21, P(mu(-0.55, 0, -0.45)), t, "smile", { wave: q(0.8, 12), finger: true, look: 0.5 });
-      this.put(out, cam, TOWN[2], "t2", 22, P(mu(0.6, 0, -0.35)), t, "grin", { look: -0.5 });
+      this.put(out, cam, TOWN[1], "t1", 21, P(mu(-0.62, 0, -0.45)), t, "smile", { wave: q(0.8, 12), finger: true, look: 0.5 });
+      this.put(out, cam, TOWN[2], "t2", 22, P(mu(0.9, 0, -0.2)), t, "grin", { look: -0.5 });
     }
   }
 }

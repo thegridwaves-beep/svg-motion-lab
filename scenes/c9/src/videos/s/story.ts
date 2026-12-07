@@ -63,7 +63,7 @@ const DEFS: Def[] = [
   // ---- "And they do." ----
   { k: "theydo", s: 15.95, e: 16.95, light: "day", cInf: 0, sunAz: OUT, cam: (t) => mv(C(sr(-0.6, 1.35, 13.2), sr(-0.6, 1.3, 5.6), 52), C(sr(-0.3, 1.35, 13.0), sr(-0.3, 1.3, 5.6), 52), lin(t, 15.95, 16.95)) },
   // ---- "He marches them to the town hall of Köpenick," ----
-  { k: "march", s: 16.95, e: 19.25, light: "day", cInf: 0, sunAz: OUT, cam: (t) => mv(C(hl(-3.5, 1.4, 19), hl(-1.5, 5.8, 1), 50), C(hl(-3.0, 1.5, 17.5), hl(-1.0, 6.4, 1), 50), seg(t, 16.95, 19.25)) },
+  { k: "march", s: 16.95, e: 19.25, light: "day", cInf: 0, sunAz: OUT, cam: (t) => mv(C(hl(0, 1.3, 14.2), hl(0.2, 4.0, 2), 52), C(hl(0.3, 1.35, 13.6), hl(0.4, 4.2, 2), 52), seg(t, 16.95, 19.25)) },
   // ---- "and arrests the mayor." ----
   { k: "arrest", s: 19.25, e: 20.45, light: "day", cInf: 0, sunAz: IN, cam: (t) => mv(C(my(0.2, 1.55, 3.3), my(0.0, 1.35, -1.0), 50), C(my(0.15, 1.55, 3.0), my(0.0, 1.38, -1.0), 49), lin(t, 19.25, 20.45)) },
   // ---- "Then he takes the town's cash," ----
