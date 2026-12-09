@@ -80,7 +80,7 @@ const DEFS: Def[] = [
   // ---- "he checked his watch." ----
   { k: "watch", s: 24.05, e: 25.85, light: "day", cInf: 0, sunAz: 140, sunEl: 22, cam: (t) => mv(C(wd(1.2, 4.7, 4.2), wd(0, 4.75, 0), 46), C(wd(1.0, 4.7, 3.7), wd(0, 4.75, 0), 44), seg(t, 24.05, 25.85)) },
   // ---- "He'd been falling for forty minutes." ----
-  { k: "forty", s: 25.85, e: TOTAL / FPS, light: "day", cInf: 0, sunAz: 140, sunEl: 22, cam: (t) => mv(C(wd(-0.9, 5.0, 4.4), wd(0, 5.75, 0), 46), C(wd(-0.8, 5.0, 3.9), wd(0, 5.8, 0), 44), seg(t, 25.85, 28.5)) },
+  { k: "forty", s: 25.85, e: TOTAL / FPS, light: "day", cInf: 0, sunAz: 140, sunEl: 22, cam: (t) => mv(C(wd(-0.9, 5.0, 4.4), wd(0, 6.25, 0), 46), C(wd(-0.8, 5.0, 3.9), wd(0, 6.3, 0), 44), seg(t, 25.85, 28.5)) },
 ];
 export const SHOTS: ShotDef[] = DEFS.map((d, i) => {
   const { s, e, ...rest } = d;

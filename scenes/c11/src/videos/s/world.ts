@@ -398,8 +398,8 @@ export class World {
       if (k === "watch" && t > Q.watch - 0.15) { const u = q(clamp01((t - Q.watch + 0.15) / 0.4), 16); this.fxAt(out, `watch${u}`, (p) => watchDraw(p, u, 40, 0), X + 0.62, Y + 2.25, Z + 0.4, 0.62, 0.62, false, 400, 400); }
       if (k === "forty") {
         const sweep = q(40 * smooth((t - Q.falling + 0.2) / 1.1), 40), u = q(clamp01((t - 25.85) / 0.3), 12);
-        this.nearCam(out, `watchBig${u}_${sweep}`, (p) => watchDraw(p, u, sweep, sweep), 3.0, 0, 0.62, 0.86, 0.86, 400, 400, false);
-        if (t > Q.forty - 0.1) { const v = q(clamp01((t - Q.forty + 0.1) / 0.4), 16); this.nearCam(out, `forty${v}`, (p) => bigText(p, v, "40 MINUTES", "#ffd23a", 110, 900, 220), 3.0, 0, 0.05, 1.3, 0.32, 900, 220, false); }
+        this.nearCam(out, `watchBig${u}_${sweep}`, (p) => watchDraw(p, u, sweep, sweep), 3.0, 0, 0.66, 0.86, 0.86, 400, 400, false);
+        if (t > Q.forty - 0.1) { const v = q(clamp01((t - Q.forty + 0.1) / 0.4), 16); this.nearCam(out, `forty${v}`, (p) => bigText(p, v, "40 MINUTES", "#ffd23a", 110, 900, 220), 3.0, 0, 0.12, 1.3, 0.32, 900, 220, false); }
       }
     }
   }
